@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow Live TV - Free HD Sports Streaming </title>
+    <meta name="description" content="Watch live sports and TV in HD for free on Shadow Live TV. High-quality streams by Shadow Innovations. Join our WhatsApp channel for updates!">
+    <meta name="keywords" content=" live tv, live sports streaming, free live, live cricket, sports streaming, hd live tv">
+    <meta name="author" content="Qazi">
+    <meta property="og:title" content=" Live TV - Free HD Sports Streaming ">
+    <meta property="og:description" content="Watch live sports and TV in HD for free on Shadow Live TV. High-quality streams by Qazi. Join our WhatsApp channel for updates!">
+    <meta property="og:type" content="video.other">
+    <meta property="og:url" content="/livematch.php">
+    <meta property="og:image" content="https://via.placeholder.com/1280x720?text=Shadow+Live+TV">
+    
+    <!-- Schema for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": " Live TV Stream",
+        "description": "Watch live sports and TV in HD for free on  Live TV. High-quality streams by Qazi. Join our WhatsApp channel for updates!",
+        "thumbnailUrl": "https://via.placeholder.com/1280x720?text=Shadow+Live+TV",
+        "uploadDate": "2025-09-16T12:52:39+00:00",
+        "duration": "PT2H",
+        "contentUrl": "https://cdn2aws.tamashaweb.com/out/v1/bbe6ba6d0d1c47fbb8042a49b64db630/index_4.m3u8",
+        "embedUrl": "/livematch.php"
+    }
+    </script>
+    
+    <!-- Tailwind CSS CDN for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- HLS.js for m3u8 playback -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    
+    <style>
+        /* Custom styles for banner and animations */
+        .banner-bg {
+            background: linear-gradient(to right, #0f172a, #3b82f6);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .banner-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://via.placeholder.com/1920x1080?text=Cricket+Stadium') no-repeat center center/cover;
+            opacity: 0.3;
+            z-index: 0;
+        }
+        .banner-content {
+            position: relative;
+            z-index: 1;
+        }
+        .animate-slide-in {
+            animation: slideIn 1s ease-in-out;
+        }
+        @keyframes slideIn {
+            0% { transform: translateY(-50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .animate-pulse-slow {
+            animation: pulse 3s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .video-container {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .whatsapp-btn {
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            background-color: #16a34a;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+    <!-- Banner Section -->
+    <header class="banner-bg py-16 md:py-20 text-center">
+        <div class="banner-content container mx-auto px-4 animate-slide-in">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-4 tracking-tight">
+                Shadow Live TV
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-200 mb-6 animate-pulse-slow">
+                Free HD Sports Streaming by <span class="text-blue-300">Shadow Innovations</span>
+            </p>
+            <a href="https://whatsapp.com/channel/#" 
+               class="whatsapp-btn inline-block bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-8 rounded-full text-lg shadow-lg"
+               target="_blank">
+                Join WhatsApp Channel
+            </a>
+        </div>
+    </header>
+
+    <!-- Video Player Section -->
+    <section class="container mx-auto px-4 py-10">
+        <div class="video-container max-w-6xl mx-auto">
+            <video id="video" class="w-full h-auto" controls autoplay muted>
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 py-10 text-center">
+        <p class="text-gray-300 text-lg mb-2">Developed by <strong>Qazi</strong></p>
+        <p class="text-gray-400 mb-4">Get live sports updates and exclusive streams!</p>
+        <a href="https://whatsapp.com/channel/#" 
+           class="whatsapp-btn inline-block bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-6 rounded-full shadow-md"
+           target="_blank">
+            Join WhatsApp Channel
+        </a>
+        <p class="text-gray-500 mt-4 text-sm">&copy; 2025 Qazi. All rights reserved.</p>
+    </footer>
+
+    <!-- HLS.js Video Playback Script -->
+    <script>
+        const video = document.getElementById('video');
+        const videoSrc = 'https://cdn2aws.tamashaweb.com/out/v1/bbe6ba6d0d1c47fbb8042a49b64db630/index_4.m3u8';
+        const Hls = window.Hls;
+
+        if (Hls.isSupported()) {
+            const hls = new Hls();
+            hls.loadSource(videoSrc);
+            hls.attachMedia(video);
+            hls.on(Hls.Events.MANIFEST_PARSED, () => {
+                video.play();
+            });
+        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+            video.src = videoSrc;
+            video.addEventListener('loadedmetadata', () => {
+                video.play();
+            });
+        }
+    </script>
+</body>
+</html>
